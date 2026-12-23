@@ -1,0 +1,19 @@
+{
+ "1058": {"species": "Chickens", "item": "Meat of chickens, fresh or chilled", "element": "5321", "unit": "1000 An"},
+ "1069": {"species": "Ducks", "item": "Meat of ducks, fresh or chilled", "element": "5321", "unit": "1000 An"},
+ "1035": {"species": "Pigs", "item": "Meat of pig with the bone, fresh or chilled", "element": "5320", "unit": "An"},
+ "1073": {"species": "Geese", "item": "Meat of geese, fresh or chilled", "element": "5321", "unit": "1000 An"},
+ "977": {"species": "Sheep", "item": "Meat of sheep, fresh or chilled", "element": "5320", "unit": "An"},
+ "1141": {"species": "Rabbits and hares", "item": "Meat of rabbits and hares, fresh or chilled", "element": "5321", "unit": "1000 An"},
+ "1017": {"species": "Goats", "item": "Meat of goat, fresh or chilled", "element": "5320", "unit": "An"},
+ "1080": {"species": "Turkeys", "item": "Meat of turkeys, fresh or chilled", "element": "5321", "unit": "1000 An"},
+ "867": {"species": "Cattle", "item": "Meat of cattle with the bone, fresh or chilled", "element": "5320", "unit": "An"},
+ "1151": {"species": "Other rodents", "item": "Meat of other domestic rodents, fresh or chilled", "element": "5321", "unit": "1000 An"},
+ "1089": {"species": "Other birds", "item": "Meat of pigeons and other birds n.e.c., fresh, chilled or frozen", "element": "5321", "unit": "1000 An"},
+ "947": {"species": "Buffaloes", "item": "Meat of buffalo, fresh or chilled", "element": "5320", "unit": "An"},
+ "1097": {"species": "Horses", "item": "Horse meat, fresh or chilled", "element": "5320", "unit": "An"},
+ "1127": {"species": "Camels", "item": "Meat of camels, fresh or chilled", "element": "5320", "unit": "An"},
+ "1158": {"species": "Llamas and alpacas", "item": "Meat of other domestic camelids, fresh or chilled", "element": "5320", "unit": "An"},
+ "1108": {"species": "Donkeys", "item": "Meat of asses, fresh or chilled", "element": "5320", "unit": "An"},
+ "1111": {"species": "Mules", "item": "Meat of mules, fresh or chilled", "element": "5320", "unit": "An"}
+}

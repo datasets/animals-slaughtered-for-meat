@@ -1,0 +1,1173 @@
+{
+  "name": "animals-slaughtered-for-meat",
+  "title": "Animals Slaughtered for Meat by Country",
+  "description": "How many chickens, pigs, cattle and other land animals are killed for meat each year, by country, since 1961. For chickens it is now 79 billion a year, nearly ten for every person. In 1961 it was two.",
+  "keywords": [
+    "animals slaughtered for meat",
+    "animals killed for food per year",
+    "chickens slaughtered per year",
+    "slaughter by country",
+    "pigs slaughtered per year",
+    "cattle slaughtered by country",
+    "number of animals killed for meat",
+    "fao livestock slaughter data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (FAO database terms)",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAO, FAOSTAT: Crops and livestock products",
+      "path": "https://www.fao.org/faostat/en/#data/QCL"
+    },
+    {
+      "title": "FAO, FAOSTAT: Annual population (UN World Population Prospects 2024)",
+      "path": "https://www.fao.org/faostat/en/#data/OA"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "minRows": 1152,
+      "key": [
+        "species",
+        "year"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/countries.csv": {
+          "minRows": 78000,
+          "key": [
+            "country",
+            "species",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.01
+        },
+        "data/regions.csv": {
+          "minRows": 24000,
+          "key": [
+            "region",
+            "species",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.01
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/world.csv",
+      "name": "world",
+      "title": "Animals slaughtered for meat worldwide, by species and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "species",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "species",
+            "type": "string",
+            "description": "Kind of animal, or All land animals for the total of the 17 kinds. Don't add that row to the others. Other rodents are mostly guinea pigs; other birds include pigeons.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "All land animals",
+                "Chickens",
+                "Ducks",
+                "Pigs",
+                "Geese",
+                "Sheep",
+                "Rabbits and hares",
+                "Goats",
+                "Turkeys",
+                "Cattle",
+                "Other rodents",
+                "Other birds",
+                "Buffaloes",
+                "Horses",
+                "Camels",
+                "Llamas and alpacas",
+                "Donkeys",
+                "Mules"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Mostly calendar years; a few countries, such as Australia and New Zealand, report other 12-month periods.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "animals",
+            "type": "integer",
+            "description": "Animals slaughtered for meat in the year, number of animals. FAO's world total.",
+            "constraints": {
+              "required": true,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_animals_percent",
+            "type": "number",
+            "description": "Share of all the land animals slaughtered that year, percent.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "people",
+            "type": "integer",
+            "description": "World population in the middle of the year, number of people (UN World Population Prospects 2024; 2024 is a projection).",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "animals_per_person",
+            "type": "number",
+            "description": "Animals slaughtered divided by the number of people.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Animals slaughtered for meat, by country, species and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "species",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory where the animals were slaughtered, with FAO's name. Mainland China, Hong Kong, Macao and Taiwan are separate rows.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166 three-letter country code. Blank for former states.",
+            "constraints": {
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "country (including territories), or former state for places that no longer exist, such as the USSR. A former state's rows stop when its successors start.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "country",
+                "former state"
+              ]
+            }
+          },
+          {
+            "name": "species",
+            "type": "string",
+            "description": "Kind of animal. Other rodents are mostly guinea pigs; other birds include pigeons.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Chickens",
+                "Ducks",
+                "Pigs",
+                "Geese",
+                "Sheep",
+                "Rabbits and hares",
+                "Goats",
+                "Turkeys",
+                "Cattle",
+                "Other rodents",
+                "Other birds",
+                "Buffaloes",
+                "Horses",
+                "Camels",
+                "Llamas and alpacas",
+                "Donkeys",
+                "Mules"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Mostly calendar years; a few countries, such as Australia and New Zealand, report other 12-month periods.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "animals",
+            "type": "integer",
+            "description": "Animals slaughtered for meat in the year, number of animals. Blank where FAO marks the figure as missing.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Where the figure comes from: official (reported by the country), estimated (by FAO), imputed (a gap filled by the agency receiving the figures, here FAO), unofficial, or missing. No row means FAO lists nothing for that year.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "official",
+                "estimated",
+                "imputed",
+                "unofficial",
+                "missing"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regions.csv",
+      "name": "regions",
+      "title": "Animals slaughtered for meat, by continent and country group",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "species",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Continent, part of a continent or country group, with FAO's name. China, total is mainland China, Hong Kong, Macao and Taiwan together.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "region_type",
+            "type": "string",
+            "description": "continent, subregion, country group (such as the European Union) or combined area. The types overlap, so add up only continents.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "continent",
+                "subregion",
+                "country group",
+                "combined area"
+              ]
+            }
+          },
+          {
+            "name": "species",
+            "type": "string",
+            "description": "Kind of animal. Other rodents are mostly guinea pigs; other birds include pigeons.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Chickens",
+                "Ducks",
+                "Pigs",
+                "Geese",
+                "Sheep",
+                "Rabbits and hares",
+                "Goats",
+                "Turkeys",
+                "Cattle",
+                "Other rodents",
+                "Other birds",
+                "Buffaloes",
+                "Horses",
+                "Camels",
+                "Llamas and alpacas",
+                "Donkeys",
+                "Mules"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year. Mostly calendar years; a few countries, such as Australia and New Zealand, report other 12-month periods.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "animals",
+            "type": "integer",
+            "description": "Animals slaughtered for meat in the year, number of animals. FAO's own totals.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "chickens-and-other-animals",
+      "title": "79 billion chickens were killed for meat in 2024, 12 times as many as in 1961",
+      "description": "Land animals slaughtered for meat worldwide each year. Chickens went from 6.6 billion in 1961 to 79 billion, or from about two per person to nearly ten. All other land animals, from ducks and pigs to sheep and cattle, went from 1.8 to 9.4 billion. Fish are not counted.",
+      "resources": [
+        "world"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "datum.species !== 'All land animals'"
+          },
+          {
+            "calculate": "datum.species === 'Chickens' ? 'Chickens' : 'Others'",
+            "as": "grp"
+          },
+          {
+            "calculate": "toNumber(datum.animals)",
+            "as": "n"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "animals"
+              }
+            ],
+            "groupby": [
+              "year",
+              "grp"
+            ]
+          },
+          {
+            "filter": {
+              "field": "grp",
+              "oneOf": [
+                "Chickens",
+                "Others"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.animals) && datum.animals !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.animals) / 1000000000.0",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.grp === 'Chickens' ? 'Chickens' : datum.grp === 'Others' ? 'All others' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Chickens' ? 0 : datum.lab === 'All others' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, billions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 90
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Chickens",
+                    "All others"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Animals"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Animals slaughtered, billions",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, billions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 90
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Chickens",
+                    "All others"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, billions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 90
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Chickens",
+                    "All others"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 1961.6,
+                  "v": 6.58,
+                  "t": "6.6"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, billions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 90
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2024,
+                  "v": 78.53,
+                  "t": "79 billion"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, billions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 90
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": 2024,
+                  "v": 9.36,
+                  "t": "9.4"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#4b5563",
+              "lineBreak": "\n"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, billions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 90
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "chickens-by-country",
+      "title": "China, the US and Brazil account for over a third of the 79 billion chickens killed for meat",
+      "description": "Chickens slaughtered for meat in 2024, in the ten countries with the most. Together they account for about 59% of the world's 79 billion. The US, Brazil, India, Mexico and Pakistan report official figures. Those for China, Indonesia, Russia, Iran and Egypt are FAO estimates.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 26
+        },
+        "transform": [
+          {
+            "filter": "datum.species === 'Chickens' && datum.type === 'country' && toNumber(datum.year) === 2024"
+          },
+          {
+            "filter": "isValid(datum.animals) && datum.animals !== ''"
+          },
+          {
+            "calculate": "(toNumber(datum.animals)) / 1000000000.0",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'China, mainland' ? 'China' : datum.country === 'United States of America' ? 'United States' : datum.country === 'Russian Federation' ? 'Russia' : datum.country === 'Iran (Islamic Republic of)' ? 'Iran' : datum.country",
+            "as": "lab"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "v",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 10"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 220,
+              "labelFontSize": 12
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Chickens slaughtered in 2024, billions",
+            "axis": {
+              "tickCount": 6,
+              "grid": false
+            },
+            "scale": {
+              "domainMax": 13
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": {
+                    "field": "lab",
+                    "oneOf": [
+                      "China",
+                      "United States",
+                      "Brazil"
+                    ]
+                  },
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "title": "Chickens slaughtered in 2024, billions",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": {
+                "expr": "datum.v < 0 ? 'right' : 'left'"
+              },
+              "dx": {
+                "expr": "datum.v < 0 ? -5 : 5"
+              },
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ",.1f"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pigs-sheep-goats-cattle",
+      "title": "Four times as many pigs are killed for meat as in 1961: about 1.5 billion a year",
+      "description": "Pigs, sheep, goats and cattle slaughtered for meat worldwide each year. Goats rose fastest of the four, from 103 to 564 million. Cattle rose to 305 million, by far less than the number of people. The dip in pigs in 2019 and 2020 is all China's.",
+      "resources": [
+        "world"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "species",
+              "oneOf": [
+                "Pigs",
+                "Sheep",
+                "Goats",
+                "Cattle"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.animals) && datum.animals !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.animals) / 1000000.0",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.species === 'Pigs' ? 'Pigs' : datum.species === 'Sheep' ? 'Sheep' : datum.species === 'Goats' ? 'Goats' : datum.species === 'Cattle' ? 'Cattle' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Pigs' ? 0 : datum.lab === 'Sheep' ? 0 : datum.lab === 'Goats' ? 0 : datum.lab === 'Cattle' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, millions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 1600
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Pigs",
+                    "Sheep",
+                    "Goats",
+                    "Cattle"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb",
+                    "#c2410c"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Animals"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Animals slaughtered, millions",
+                  "format": ",.0f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, millions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 1600
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Pigs",
+                    "Sheep",
+                    "Goats",
+                    "Cattle"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb",
+                    "#c2410c"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Animals slaughtered, millions",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 1600
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Pigs",
+                    "Sheep",
+                    "Goats",
+                    "Cattle"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d",
+                    "#2563eb",
+                    "#c2410c"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
